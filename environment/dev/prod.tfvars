@@ -1,6 +1,6 @@
 rgs = {
   rg01 = {
-    name     = "rg-nextops-dev"
+    name     = "rg-nextops-prod"
     location = "Southeast Asia"
   }
 }
