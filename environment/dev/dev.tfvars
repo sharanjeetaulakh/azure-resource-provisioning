@@ -1,32 +1,45 @@
-
 rgs = {
   rg01 = {
-    name     ="rg-nextops-dev"
+    name     = "rg-nextops"
     location = "Southeast Asia"
   }
 }
 
-vnets = {
-  vnet01 = {
-    name                = "vnet-nextops-dev"
-    location            = "Southeast Asia"
-    resource_group_name = "rg-nextops-dev"
-    address_space       = ["10.0.0.0/16"]
 
-    tags = {
-      Environment = "dev"
-      Project     = "NextOps"
-      ManagedBy   = "Terraform"
-      Owner       = "DevOps"
-    }
+
+postgresql_flexibles = {
+  psql01 = {
+    name                          = "psql-server-nextops"
+    resource_group_name           = "rg-nextops"
+    location                      = "Southeast Asia"
+    version                       = "12"
+    administrator_login           = "nextopsadmin"
+    administrator_password        = "Jor@war123456789"
+    zone                          = "1"
+    storage_mb                    = 32768
+    storage_tier                  = "P4"
+    sku_name                      = "GP_Standard_D4ds_v5"
+    public_network_access_enabled = true
   }
 }
 
-subnets = {
-  frontend = {
-    name                 = "snet-nextops-dev"
-    resource_group_name  = "rg-nextops-dev"
-    virtual_network_name = "vnet-nextops-dev"
-    address_prefixes     = ["10.0.1.0/24"]
+firewall_rules = {
+  rule01 = {
+    name             = "AllowAllAzureServices"
+    server_key       = "psql01"
+    start_ip_address = "0.0.0.0"
+    end_ip_address   = "0.0.0.0"
   }
+  rule02 = {
+    name             = "ClientIPAddress"
+    server_key       = "psql01"
+    start_ip_address = "49.43.90.230"
+    end_ip_address   = "49.43.90.230"
+  }
+  # rule03 = {
+  #   name             = "AllowAllIPs"
+  #   server_key       = "psql01"
+  #   start_ip_address = "0.0.0.0"
+  #   end_ip_address   = "255.255.255.255"
+  # }
 }
